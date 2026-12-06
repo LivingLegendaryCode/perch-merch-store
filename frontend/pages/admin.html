@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body><div style="padding:12px;background:#fff0cc;color:#263c35;text-align:center;font:14px system-ui">Portfolio demo · No real orders or payments. Use fictional details only.</div>
+    <header class="header">
+        <a href="../index.html" class="logo"><i class="fas fa-shopping-basket"></i> store admin</a>
+        <nav class="navbar">
+            <a href="../index.html">store front</a>
+            <a href="#dashboard" class="active">dashboard</a>
+            <a href="#products">products</a>
+            <a href="#orders">orders</a>
+            <a href="#users">users</a>
+        </nav>
+        <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="notifications-btn" class="fas fa-bell"></div>
+            <div id="admin-btn" class="fas fa-user-shield"></div>
+            <div id="dark-mode-toggle" class="fas fa-moon"></div>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#products"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="#orders"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                    <li><a href="#users"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="#categories"><i class="fas fa-tags"></i> Categories</a></li>
+                    <li><a href="#analytics"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                    <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content">
+            <section id="dashboard" class="dashboard-section">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Sales</h3>
+                        <p class="stat-value">$<span id="total-sales">0</span></p>
+                        <p class="stat-change positive">+15% from last month</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Orders</h3>
+                        <p class="stat-value"><span id="total-orders">0</span></p>
+                        <p class="stat-change positive">+8% from last month</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Customers</h3>
+                        <p class="stat-value"><span id="total-customers">0</span></p>
+                        <p class="stat-change positive">+12% from last month</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Products</h3>
+                        <p class="stat-value"><span id="total-products">0</span></p>
+                        <p class="stat-change negative">-3% from last month</p>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart">
+                        <canvas id="sales-chart"></canvas>
+                    </div>
+                    <div class="chart">
+                        <canvas id="orders-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activity-feed">
+                        <!-- Activity items will be populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="products" class="products-section hidden">
+                <h2>Product Management</h2>
+                <div class="actions">
+                    <button class="btn" id="add-product-btn">Add New Product</button>
+                    <button class="btn" id="import-products-btn">Import Products</button>
+                    <button class="btn" id="export-products-btn">Export Products</button>
+                </div>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be populated dynamically -->
+                </div>
+            </section>
+
+            <section id="orders" class="orders-section hidden">
+                <h2>Order Management</h2>
+                <div class="order-filters">
+                    <select id="order-status-filter">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input type="date" id="order-date-filter">
+                    <button class="btn" id="export-orders-btn">Export Orders</button>
+                </div>
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be populated dynamically -->
+                </div>
+            </section>
+
+            <section id="users" class="users-section hidden">
+                <h2>User Management</h2>
+                <div class="user-filters">
+                    <input type="text" id="user-search" placeholder="Search users...">
+                    <select id="user-role-filter">
+                        <option value="all">All Roles</option>
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                    <button class="btn" id="export-users-btn">Export Users</button>
+                </div>
+                <div class="users-list" id="users-list">
+                    <!-- Users will be populated dynamically -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/admin.js"></script>
+    <script src="../js/common.js"></script>
+</body>
+</html> 

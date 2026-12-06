@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body><div style="padding:12px;background:#fff0cc;color:#263c35;text-align:center;font:14px system-ui">Portfolio demo · No real orders or payments. Use fictional details only.</div>
+    <header class="header">
+        <a href="../index.html" class="logo"><i class="fas fa-shopping-basket"></i> store</a>
+        <nav class="navbar">
+            <a href="../index.html">home</a>
+            <a href="../index.html#products">products</a>
+            <a href="profile.html" class="active">profile</a>
+            <a href="../checkout.html">checkout</a>
+        </nav>
+        <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="cart-btn" class="fas fa-shopping-cart"></div>
+            <div id="login-btn" class="fas fa-user"></div>
+            <div id="dark-mode-toggle" class="fas fa-moon"></div>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        <section class="user-info">
+            <h2>Profile Information</h2>
+            <div class="profile-details">
+                <div class="avatar">
+                    <img src="../image/default-avatar.png" alt="User Avatar" id="user-avatar">
+                    <button class="btn" id="change-avatar">Change Avatar</button>
+                </div>
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <button type="submit" class="btn">Update Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="order-history">
+            <h2>Order History</h2>
+            <div class="orders-list" id="orders-container">
+                <!-- Orders will be populated dynamically -->
+            </div>
+        </section>
+
+        <section class="settings">
+            <h2>Account Settings</h2>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" name="currentPassword">
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" name="newPassword">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" name="confirmPassword">
+                </div>
+                <button type="submit" class="btn">Change Password</button>
+            </form>
+            <div class="danger-zone">
+                <h3>Danger Zone</h3>
+                <button class="btn delete-account" id="delete-account">Delete Account</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/profile.js"></script>
+    <script src="../js/common.js"></script>
+</body>
+</html> 

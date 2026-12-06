@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/inventory-dashboard.css">
+</head>
+<body><div style="padding:12px;background:#fff0cc;color:#263c35;text-align:center;font:14px system-ui">Portfolio demo · No real orders or payments. Use fictional details only.</div>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-fish"></i>
+                <span>Perch Merch Admin</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="admin.html"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="active"><i class="fas fa-box"></i> Inventory</a>
+                <a href="#"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="#"><i class="fas fa-users"></i> Customers</a>
+                <a href="#"><i class="fas fa-chart-bar"></i> Reports</a>
+                <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+            <div class="user-info">
+                <img src="../image/admin-avatar.png" alt="Admin">
+                <span>Admin User</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <h1>Inventory Management</h1>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn"><i class="fas fa-sync"></i> Refresh</button>
+                    <button id="export-btn" class="btn"><i class="fas fa-download"></i> Export</button>
+                    <button id="add-product-btn" class="btn primary"><i class="fas fa-plus"></i> Add Product</button>
+                </div>
+            </header>
+
+            <!-- Inventory Overview -->
+            <section class="inventory-overview">
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e3f2fd;">
+                            <i class="fas fa-box" style="color: #1976d2;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Products</h3>
+                            <p id="total-products">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fbe9e7;">
+                            <i class="fas fa-exclamation-triangle" style="color: #d84315;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Low Stock Items</h3>
+                            <p id="low-stock-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #f9fbe7;">
+                            <i class="fas fa-clock" style="color: #afb42b;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pending Orders</h3>
+                            <p id="pending-orders">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e8f5e9;">
+                            <i class="fas fa-check-circle" style="color: #388e3c;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>In Stock Items</h3>
+                            <p id="in-stock-count">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stock Alerts -->
+            <section class="stock-alerts">
+                <h2>Stock Alerts</h2>
+                <div class="alerts-container" id="stock-alerts">
+                    <!-- Alerts will be populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Inventory Management -->
+            <section class="inventory-management">
+                <div class="inventory-header">
+                    <div class="search-filters">
+                        <input type="text" id="search-inventory" placeholder="Search products...">
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select id="stock-status-filter">
+                            <option value="">All Stock Status</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="low-stock">Low Stock</option>
+                            <option value="out-of-stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="inventory-table-container">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>SKU</th>
+                                <th>Stock</th>
+                                <th>Reserved</th>
+                                <th>Available</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Table content will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button id="prev-page" class="btn"><i class="fas fa-chevron-left"></i></button>
+                    <span id="page-info">Page 1 of 1</span>
+                    <button id="next-page" class="btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Product</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="product-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <!-- Categories will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-sku">SKU</label>
+                        <input type="text" id="product-sku" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input type="number" id="product-price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">Stock</label>
+                        <input type="number" id="product-stock" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="product-image">Image URL</label>
+                    <input type="url" id="product-image">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" id="cancel-product">Cancel</button>
+                    <button type="submit" class="btn primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock Adjustment Modal -->
+    <div id="stock-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adjust Stock</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="stock-form">
+                <div class="form-group">
+                    <label for="adjustment-quantity">Quantity</label>
+                    <div class="quantity-input">
+                        <button type="button" class="btn" id="decrease-quantity">-</button>
+                        <input type="number" id="adjustment-quantity" required>
+                        <button type="button" class="btn" id="increase-quantity">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="adjustment-reason">Reason</label>
+                    <select id="adjustment-reason" required>
+                        <option value="restock">Restock</option>
+                        <option value="damage">Damaged/Lost</option>
+                        <option value="return">Customer Return</option>
+                        <option value="correction">Inventory Correction</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group" id="other-reason-group" style="display: none;">
+                    <label for="other-reason">Specify Reason</label>
+                    <input type="text" id="other-reason">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" id="cancel-adjustment">Cancel</button>
+                    <button type="submit" class="btn primary">Apply Adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Stock History Modal -->
+    <div id="history-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Stock History</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="history-filters">
+                <div class="date-range">
+                    <input type="date" id="history-start-date">
+                    <span>to</span>
+                    <input type="date" id="history-end-date">
+                    <button class="btn" id="apply-date-filter">Apply</button>
+                </div>
+            </div>
+            <div class="history-table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Adjustment</th>
+                            <th>Previous Stock</th>
+                            <th>New Stock</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <!-- History will be populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    <script src="../js/inventory-dashboard.js"></script>
+</body>
+</html> 

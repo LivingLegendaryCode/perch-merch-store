@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Perch Merch</title>
+    <meta name="description" content="View detailed product information at Perch Merch">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/product.css">
+</head>
+<body><div style="padding:12px;background:#fff0cc;color:#263c35;text-align:center;font:14px system-ui">Portfolio demo · No real orders or payments. Use fictional details only.</div>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <a href="../index.html"><i class="fas fa-fish"></i> Perch Merch</a>
+            </div>
+            <div class="nav-links">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <button id="user-btn"><i class="fas fa-user"></i></button>
+                <button id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="product-container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <span id="category-breadcrumb">Category</span>
+            <span>/</span>
+            <span id="product-breadcrumb">Product</span>
+        </nav>
+
+        <!-- Product Details -->
+        <div class="product-details">
+            <!-- Product Images -->
+            <div class="product-images">
+                <div class="main-image">
+                    <img id="main-product-image" src="" alt="">
+                    <button class="zoom-btn"><i class="fas fa-search-plus"></i></button>
+                </div>
+                <div class="thumbnail-images" id="thumbnail-container">
+                    <!-- Thumbnails will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1 id="product-name"></h1>
+                <div class="product-meta">
+                    <div class="rating">
+                        <div class="stars" id="product-rating">
+                            <!-- Stars will be loaded dynamically -->
+                        </div>
+                        <span id="review-count">(0 reviews)</span>
+                    </div>
+                    <span class="sku">SKU: <span id="product-sku"></span></span>
+                </div>
+                <div class="price-stock">
+                    <div class="price">
+                        <span id="product-price"></span>
+                        <span id="original-price" class="original-price"></span>
+                    </div>
+                    <div class="stock-status" id="stock-status">
+                        <!-- Stock status will be updated dynamically -->
+                    </div>
+                </div>
+                <div class="product-description" id="product-description">
+                    <!-- Description will be loaded dynamically -->
+                </div>
+                <div class="product-options">
+                    <div class="quantity-selector">
+                        <label for="quantity">Quantity:</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="quantity" value="1" min="1">
+                            <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button id="add-to-cart" class="btn primary">Add to Cart</button>
+                    <button id="add-to-wishlist" class="btn secondary">
+                        <i class="far fa-heart"></i>
+                        Add to Wishlist
+                    </button>
+                </div>
+                <div class="additional-info">
+                    <div class="shipping-info">
+                        <i class="fas fa-truck"></i>
+                        <span>Free shipping on orders over $50</span>
+                    </div>
+                    <div class="return-info">
+                        <i class="fas fa-undo"></i>
+                        <span>30-day return policy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Specifications</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+            </div>
+            <div class="tab-content">
+                <div id="description" class="tab-panel active">
+                    <!-- Detailed description will be loaded dynamically -->
+                </div>
+                <div id="specifications" class="tab-panel">
+                    <!-- Specifications will be loaded dynamically -->
+                </div>
+                <div id="reviews" class="tab-panel">
+                    <div class="reviews-summary">
+                        <div class="average-rating">
+                            <h3>Customer Reviews</h3>
+                            <div class="rating-big">
+                                <span id="average-rating">0.0</span>
+                                <div class="stars">
+                                    <!-- Stars will be loaded dynamically -->
+                                </div>
+                                <span id="total-reviews">(0 reviews)</span>
+                            </div>
+                        </div>
+                        <button id="write-review" class="btn secondary">Write a Review</button>
+                    </div>
+                    <div class="reviews-list" id="reviews-container">
+                        <!-- Reviews will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <section class="related-products">
+            <h2>Related Products</h2>
+            <div class="products-grid" id="related-products">
+                <!-- Related products will be loaded dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Review Modal -->
+    <div id="review-modal" class="modal">
+        <div class="modal-content">
+            <h2>Write a Review</h2>
+            <form id="review-form">
+                <div class="rating-input">
+                    <label>Rating:</label>
+                    <div class="stars-input">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-title">Title:</label>
+                    <input type="text" id="review-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Review:</label>
+                    <textarea id="review-text" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" id="cancel-review">Cancel</button>
+                    <button type="submit" class="btn primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="zoom-modal" class="modal">
+        <div class="modal-content">
+            <img id="zoomed-image" src="" alt="">
+            <button class="close-modal">&times;</button>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>Shopping Cart</h2>
+            <button id="close-cart">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items will be loaded dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn primary">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Store Locations</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <div class="newsletter">
+                    <h4>Subscribe to our newsletter</h4>
+                    <form id="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit" class="btn primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Perch Merch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/product.js"></script>
+</body>
+</html> 
